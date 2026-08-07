@@ -1,0 +1,16 @@
+import jwt from 'jsonwebtoken';
+import { config } from '../../../config/env.js';
+
+export const generateTokens = (payload) => {
+  const accessToken = jwt.sign(payload, config.jwtAccessSecret, { expiresIn: config.jwtAccessExpiresIn });
+  const refreshToken = jwt.sign(payload, config.jwtRefreshSecret, { expiresIn: config.jwtRefreshExpiresIn });
+  return { accessToken, refreshToken };
+};
+
+export const verifyAccessToken = (token) => {
+  return jwt.verify(token, config.jwtAccessSecret);
+};
+
+export const verifyRefreshToken = (token) => {
+  return jwt.verify(token, config.jwtRefreshSecret);
+};
